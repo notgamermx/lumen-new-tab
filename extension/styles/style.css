@@ -608,3 +608,8 @@ select {
     transition: none !important;
   }
 }
+
+body.clock-hidden .clock-line {
+  display: none;
+}
+
