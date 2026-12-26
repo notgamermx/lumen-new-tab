@@ -539,6 +539,21 @@ function focusMode(enabled) {
   $('focus').setAttribute('aria-label', enabled ? 'Show widgets' : 'Show only wallpaper');
   $('focus').title = enabled ? 'Show widgets (Esc)' : 'Show only wallpaper';
 }
+function setClockHidden(hidden) {
+  document.body.classList.toggle('clock-hidden', hidden);
+  const btn = $('toggle-clock');
+  btn.setAttribute('aria-pressed', String(hidden));
+  btn.setAttribute('aria-label', hidden ? 'Show clock' : 'Hide clock');
+  btn.title = hidden ? 'Show clock' : 'Hide clock';
+  localStorage.setItem('lumen-clock-hidden', String(hidden));
+}
+
+// Restore saved preference when opening a new tab
+setClockHidden(localStorage.getItem('lumen-clock-hidden') === 'true');
+
+$('toggle-clock').addEventListener('click', () => {
+  setClockHidden(!document.body.classList.contains('clock-hidden'));
+});
 $('focus').addEventListener('click', () =>
   focusMode(!document.body.classList.contains('wallpaper-only')),
 );
